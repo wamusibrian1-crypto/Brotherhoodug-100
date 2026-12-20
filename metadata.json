@@ -1,0 +1,6 @@
+{
+  "name": "BROTHERHOOD UG",
+  "description": "Emergency fund contribution, loans and interest management platform for members in Uganda. Together we grow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

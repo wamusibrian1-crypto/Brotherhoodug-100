@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check authentication
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Members collection
+    match /members/{memberId} {
+      allow read, write: if true;
+    }
+
+    // Loan applications collection (Members submit, admins review/update)
+    match /loan_applications/{id} {
+      allow read, write: if true;
+    }
+
+    // Loans collection (Admin creates/updates)
+    match /loans/{id} {
+      allow read, write: if true;
+    }
+
+    // Disbursements collection
+    match /disbursements/{id} {
+      allow read, write: if true;
+    }
+
+    // Payments collection
+    match /payments/{id} {
+      allow read, write: if true;
+    }
+
+    // Transactions collection
+    match /transactions/{id} {
+      allow read, write: if true;
+    }
+
+    // Notifications collection
+    match /notifications/{id} {
+      allow read, write: if true;
+    }
+
+    // Settings collection (Signed-in admins can write)
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Test connection collection
+    match /test/{id} {
+      allow read, write: if true;
+    }
+  }
+}

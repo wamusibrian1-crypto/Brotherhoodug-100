@@ -1,0 +1,290 @@
+{
+  "entities": {
+    "User": {
+      "collection": "users",
+      "fields": {
+        "uid": "string",
+        "email": "string",
+        "displayName": "string",
+        "role": "string",
+        "membershipNumber": "string",
+        "phone": "string",
+        "status": "string",
+        "createdAt": "string"
+      }
+    },
+    "Member": {
+      "collection": "members",
+      "fields": {
+        "memberId": "string",
+        "userId": "string",
+        "fullName": "string",
+        "membershipNumber": "string",
+        "phone": "string",
+        "email": "string",
+        "nationalId": "string",
+        "status": "string",
+        "registrationDate": "string",
+        "sharesCount": "number",
+        "savingsBalance": "number",
+        "emergencyBalance": "number",
+        "accumulatedInterest": "number",
+        "outstandingLoanBalance": "number",
+        "monthlyRepayment": "number"
+      }
+    },
+    "Share": {
+      "collection": "shares",
+      "fields": {
+        "id": "string",
+        "memberId": "string",
+        "amountUGX": "number",
+        "sharesPurchased": "number",
+        "date": "string",
+        "reference": "string",
+        "status": "string",
+        "paymentMethod": "string"
+      }
+    },
+    "SavingsContribution": {
+      "collection": "savings_contributions",
+      "fields": {
+        "id": "string",
+        "memberId": "string",
+        "amountUGX": "number",
+        "month": "string",
+        "year": "string",
+        "date": "string",
+        "reference": "string",
+        "status": "string",
+        "paymentMethod": "string"
+      }
+    },
+    "EmergencyContribution": {
+      "collection": "emergency_contributions",
+      "fields": {
+        "id": "string",
+        "memberId": "string",
+        "amountUGX": "number",
+        "month": "string",
+        "year": "string",
+        "date": "string",
+        "reference": "string",
+        "status": "string",
+        "paymentMethod": "string"
+      }
+    },
+    "SavingsInterest": {
+      "collection": "savings_interest",
+      "fields": {
+        "id": "string",
+        "memberId": "string",
+        "eligibleBalance": "number",
+        "interestRate": "number",
+        "calculationMethod": "string",
+        "calculationPeriod": "string",
+        "interestAmount": "number",
+        "approvalStatus": "string",
+        "postingDate": "string"
+      }
+    },
+    "LoanApplication": {
+      "collection": "loan_applications",
+      "fields": {
+        "id": "string",
+        "memberId": "string",
+        "requestedAmountUGX": "number",
+        "purpose": "string",
+        "repaymentPeriodMonths": "number",
+        "phone": "string",
+        "status": "string",
+        "reviewNotes": "string",
+        "approvedAmountUGX": "number",
+        "approvedInterestRate": "number",
+        "approvedDurationMonths": "number",
+        "createdAt": "string",
+        "reviewedBy": "string"
+      }
+    },
+    "Loan": {
+      "collection": "loans",
+      "fields": {
+        "id": "string",
+        "memberId": "string",
+        "loanApplicationId": "string",
+        "principalUGX": "number",
+        "interestRate": "number",
+        "interestChargedUGX": "number",
+        "totalRepaymentUGX": "number",
+        "monthlyInstalmentUGX": "number",
+        "amountPaidUGX": "number",
+        "outstandingPrincipalUGX": "number",
+        "outstandingInterestUGX": "number",
+        "remainingInstalments": "number",
+        "status": "string",
+        "disbursementDate": "string"
+      }
+    },
+    "RepaymentSchedule": {
+      "collection": "repayment_schedules",
+      "fields": {
+        "id": "string",
+        "loanId": "string",
+        "memberId": "string",
+        "instalmentNumber": "number",
+        "dueDateUGX": "string",
+        "principalDue": "number",
+        "interestDue": "number",
+        "totalDue": "number",
+        "status": "string",
+        "paidDate": "string"
+      }
+    },
+    "Payment": {
+      "collection": "payments",
+      "fields": {
+        "id": "string",
+        "memberId": "string",
+        "type": "string",
+        "amountUGX": "number",
+        "phone": "string",
+        "reference": "string",
+        "status": "string",
+        "provider": "string",
+        "createdAt": "string"
+      }
+    },
+    "Disbursement": {
+      "collection": "disbursements",
+      "fields": {
+        "id": "string",
+        "loanId": "string",
+        "memberId": "string",
+        "amountUGX": "number",
+        "phone": "string",
+        "status": "string",
+        "reference": "string",
+        "authorizedBy": "string",
+        "createdAt": "string"
+      }
+    },
+    "Transaction": {
+      "collection": "transactions",
+      "fields": {
+        "id": "string",
+        "memberId": "string",
+        "type": "string",
+        "amountUGX": "number",
+        "date": "string",
+        "reference": "string",
+        "status": "string",
+        "accountType": "string"
+      }
+    },
+    "Notification": {
+      "collection": "notifications",
+      "fields": {
+        "id": "string",
+        "memberId": "string",
+        "title": "string",
+        "message": "string",
+        "type": "string",
+        "read": "boolean",
+        "createdAt": "string"
+      }
+    },
+    "AuditLog": {
+      "collection": "audit_logs",
+      "fields": {
+        "id": "string",
+        "actorId": "string",
+        "actorRole": "string",
+        "action": "string",
+        "details": "string",
+        "createdAt": "string"
+      }
+    },
+    "Setting": {
+      "collection": "settings",
+      "fields": {
+        "id": "string",
+        "shareValueUGX": "number",
+        "monthlyContributionMinUGX": "number",
+        "emergencyContributionMinUGX": "number",
+        "savingsInterestRate": "number",
+        "savingsCalculationBasis": "string",
+        "loanInterestRateDefault": "number",
+        "maxLoanMultiplier": "number"
+      }
+    }
+  },
+  "firestore": {
+    "rulesVersion": "2",
+    "databases": {
+      "(default)": {
+        "collections": {
+          "users": {
+            "schema": "User",
+            "allow": "read, write: if request.auth != null;"
+          },
+          "members": {
+            "schema": "Member",
+            "allow": "read, write: if request.auth != null;"
+          },
+          "shares": {
+            "schema": "Share",
+            "allow": "read, write: if request.auth != null;"
+          },
+          "savings_contributions": {
+            "schema": "SavingsContribution",
+            "allow": "read, write: if request.auth != null;"
+          },
+          "emergency_contributions": {
+            "schema": "EmergencyContribution",
+            "allow": "read, write: if request.auth != null;"
+          },
+          "savings_interest": {
+            "schema": "SavingsInterest",
+            "allow": "read, write: if request.auth != null;"
+          },
+          "loan_applications": {
+            "schema": "LoanApplication",
+            "allow": "read, write: if request.auth != null;"
+          },
+          "loans": {
+            "schema": "Loan",
+            "allow": "read, write: if request.auth != null;"
+          },
+          "repayment_schedules": {
+            "schema": "RepaymentSchedule",
+            "allow": "read, write: if request.auth != null;"
+          },
+          "payments": {
+            "schema": "Payment",
+            "allow": "read, write: if request.auth != null;"
+          },
+          "disbursements": {
+            "schema": "Disbursement",
+            "allow": "read, write: if request.auth != null;"
+          },
+          "transactions": {
+            "schema": "Transaction",
+            "allow": "read, write: if request.auth != null;"
+          },
+          "notifications": {
+            "schema": "Notification",
+            "allow": "read, write: if request.auth != null;"
+          },
+          "audit_logs": {
+            "schema": "AuditLog",
+            "allow": "read, write: if request.auth != null;"
+          },
+          "settings": {
+            "schema": "Setting",
+            "allow": "read, write: if request.auth != null;"
+          }
+        }
+      }
+    }
+  }
+}
